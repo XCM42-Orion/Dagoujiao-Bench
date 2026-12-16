@@ -13,6 +13,7 @@ gpt-6-astra,10,2,USD,1.494688,,68767,13824,0,917,20,2,25,100,按请求的 Priori
 gpt-6.1-sol,10,3,USD,0.3232904,,75742,6912,0,947,4,0.2,5,20,按请求的 Priority/Fast 短上下文公开价估算；中转站实扣未核实,https://developers.openai.com/api/docs/pricing.md
 gpt-6.2-astra,10,10,USD,1.3300544,,79924,2688,0,614,16,0.8,20,80,按请求的 Priority/Fast 短上下文公开价估算；中转站实扣未核实,https://developers.openai.com/api/docs/pricing.md
 gpt-6.2-sol,10,10,USD,0.353384,,82626,0,0,1144,4,0.2,5,20,按请求的 Priority/Fast 短上下文公开价估算；中转站实扣未核实,https://developers.openai.com/api/docs/pricing.md
+gpt-6.3-astra,10,10,USD,2.016848,,114733,96000,0,1304,16,0.8,20,80,按请求的 Priority/Fast 短上下文公开价估算；Codex CLI 未返回实扣金额,https://developers.openai.com/api/docs/pricing.md
 qwen3.8-max,10,0,CNY,0.201972,0.033662,640,0,0,5397,12,1.5,15,36,百炼北京地域公开价,https://help.aliyun.com/zh/model-studio/qwen3-8-max
 glm-5.3-flash,10,9,CNY,0.0125796,0.0022475,160,0,0,4447,0.8,0.23,0,2.8,智谱开放平台国内公开价,https://docs.bigmodel.cn/cn/guide/start/pricing
 DeepSeek-V4.1-Flash-1017,10,4,CNY,0.132016,,340,0,0,16417,2,0.04,0,8,原厂人民币目录参考价（DeepSeek 取北京时间高峰价，Hy4 取刊例原价）；Paratera 账户实扣未核实,https://api-docs.deepseek.com/zh-cn/quick_start/pricing/

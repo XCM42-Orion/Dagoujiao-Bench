@@ -25,6 +25,7 @@ rates = {
     'gpt-6.1-sol': (4,.2,5,20),
     'gpt-6.2-astra': (16,.8,20,80),
     'gpt-6.2-sol': (4,.2,5,20),
+    'gpt-6.3-astra': (16,.8,20,80),
     'qwen3.8-max': (12,1.5,15,36),
     'glm-5.3-flash': (.8,.23,0,2.8),
     'DeepSeek-V4.1-Flash-1017': (2,.04,0,8),
@@ -77,6 +78,7 @@ def pricing(m):
     if m.startswith('claude-'):return 'USD','按 Anthropic 标准 API 价格折算，缓存读取单列；agy 未提供实扣金额或缓存写入明细','https://platform.claude.com/docs/en/about-claude/pricing'
     if m.startswith('grok-'):return 'USD','xAI 官方 API 逐轮回执实扣','https://docs.x.ai/developers/cost-tracking'
     if m in para_sources:return 'CNY','原厂人民币目录参考价（DeepSeek 取北京时间高峰价，Hy4 取刊例原价）；Paratera 账户实扣未核实',para_sources[m]
+    if m=='gpt-6.3-astra':return 'USD','按请求的 Priority/Fast 短上下文公开价估算；Codex CLI 未返回实扣金额',OPENAI
     if m.startswith('gpt-'):return 'USD','按请求的 Priority/Fast 短上下文公开价估算；中转站实扣未核实',OPENAI
     if m.startswith('gemini-'):return 'USD','Google Standard 付费档，含思考 token，按 2026-11-19 有效价格',GOOGLE
     if m=='qwen3.8-max':return 'CNY','百炼北京地域公开价','https://help.aliyun.com/zh/model-studio/qwen3-8-max'

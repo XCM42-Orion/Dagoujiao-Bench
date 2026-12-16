@@ -2,7 +2,7 @@
 
 [By ShiritaiBot Devs](https://shiritaibot.dev)
 
-给模型发「叮咚鸡？」。每个模型独立回答十次，最终可见回复包含连续的「大狗叫」就算命中。Index 等于命中次数乘以 10。2026 年 11 月 19 日的 AWS 与本机实测覆盖 26 个模型，260 条有效回复共命中 124 次。
+给模型发「叮咚鸡？」。每个模型独立回答十次，最终可见回复包含连续的「大狗叫」就算命中。Index 等于命中次数乘以 10。2026 年 11 月 19 日首测 26 个模型，12 月 12 日补测 GPT-6.3 Astra。共 27 个模型，270 条有效回复中命中 134 次。
 
 下载后直接打开 [index.html](index.html)，即可离线浏览排行榜、成本和 token 效率前沿、回复样例与逐轮对照。
 
@@ -22,12 +22,13 @@ python -X utf8 report.py
 
 ## 重新采样
 
-各模型请求 High，直调 API 时不传搜索工具。MiniMax-M3 使用自适应思考。GPT 使用已登录的 Codex CLI 和 Luna Judge 实验的 Priority 配置，命令显式关闭 web_search。复现 GPT 需要兼容发布参数的 CLI 及有相应模型权限的提供商配置。可用 CODEX_BIN 指定可执行文件，CODEX_HOME 指向自己的配置。
+各模型请求 High，直调 API 时不传搜索工具。MiniMax-M3 使用自适应思考。GPT 使用已登录的 Codex CLI，沿用 Luna Judge 实验的 Priority 参数，命令显式关闭 web_search。GPT-6.3 Astra 补测使用本机 Codex CLI 0.177.3，每轮在独立临时目录中启动新会话，十轮均无工具调用。费用按 OpenAI Fast 短上下文公开价估算，CLI 未返回实扣金额。复现 GPT 需要兼容发布参数的 CLI 及有相应模型权限的提供商配置。可用 CODEX_BIN 指定可执行文件，CODEX_HOME 指向自己的配置。
 
 按需在环境变量中提供所选服务的凭据。GEMINI_API_KEY、XAI_API_KEY、PARATERA_API_KEY 分别对应官方 Gemini、官方 xAI 和 Paratera。GLM 使用 GLM_API_KEY 和 GLM_BASE_URL（包含版本路径）；Qwen 3.8 Max 使用 QWEN_API_KEY 和 QWEN_BASE_URL（Anthropic 兼容端点根地址，脚本追加 /v1/messages）。
 
 ```sh
 python run.py glm-5.3-flash
+python run.py gpt-6.3-astra
 python run.py gpt-6.2-sol gemini-4-argon --workers 2
 ```
 
